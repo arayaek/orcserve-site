@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orcserve: the two-way sync layer between your systems and ArcGIS</title>
-<link rel="icon" type="image/png" sizes="32x32" href="orcserve-favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="orcserve-favicon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="orcserve-favicon-32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="orcserve-favicon-180.png?v=2">
 <meta name="description" content="Orcserve puts every work order on the ArcGIS map and syncs every field update back to your system of record. Configured, not custom-coded, on the Esri platform you already own.">
 <meta property="og:title" content="Orcserve: systems of record, meet the field">
 <meta property="og:description" content="The two-way sync layer between the enterprise systems you run and ArcGIS Field Maps. Configured, not custom-coded.">
@@ -70,6 +70,9 @@ header.site{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--
 .brand .mark{width:34px;height:34px;flex:none;color:var(--heading);object-fit:contain;display:block}
 .brand .logo-full{height:34px;width:auto;display:block}
 .foot .brand .logo-full{height:30px}
+.brand .logo-full.logo-on-dark{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand .logo-full.logo-on-light{display:none}:root:not([data-theme="light"]) .brand .logo-full.logo-on-dark{display:block}}
+:root[data-theme="dark"] .brand .logo-full.logo-on-light{display:none}:root[data-theme="dark"] .brand .logo-full.logo-on-dark{display:block}
 .brand b{font:800 21px/1 var(--display);letter-spacing:-.01em;color:var(--heading)}
 .brand b span{color:var(--green-2)}
 .links{display:flex;align-items:center;gap:2px}
@@ -378,7 +381,8 @@ footer{background:var(--navy-3);color:#B9C8DA;padding-block:48px 28px;font-size:
 <header class="site">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Orcserve home">
-      <img class="logo-full" src="orcserve-logo-tight.png" alt="Orcserve">
+      <img class="logo-full logo-on-light" src="orcserve-logo-tight.png?v=2" alt="Orcserve">
+      <img class="logo-full logo-on-dark" src="orcserve-logo-dark-tight.png?v=2" alt="">
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <nav class="links" id="navLinks">
@@ -809,7 +813,7 @@ footer{background:var(--navy-3);color:#B9C8DA;padding-block:48px 28px;font-size:
   <div class="wrap">
     <div class="foot">
       <div style="max-width:320px;display:flex;flex-direction:column;gap:14px">
-        <span class="brand"><img class="logo-full" src="orcserve-logo-dark-tight.png" alt="Orcserve"></span>
+        <span class="brand"><img class="logo-full" src="orcserve-logo-dark-tight.png?v=2" alt="Orcserve"></span>
         <p>Your systems run the business. ArcGIS runs the field. Orcserve keeps them in sync.</p>
       </div>
       <div class="cols">
