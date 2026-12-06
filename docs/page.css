@@ -1,0 +1,98 @@
+/* Shared styles for Orcserve topic pages (integrations). Tokens match index.html. */
+:root{
+  --bg:#FFFFFF;--soft:#F2F7F4;--surface:#FFFFFF;--ink:#13263B;--heading:#0B2F5C;--muted:#5A6F86;--line:#DCE7EE;
+  --navy-3:#061B33;--green:#22C55E;--green-2:#16A34A;--blue:#1F6FEB;
+  --display:"Sora",ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#061B33;--soft:#092545;--surface:#0C2B4E;--ink:#E4ECF7;--heading:#FFFFFF;--muted:#9CB0C7;--line:#17365A;--green:#34D27F;--green-2:#34D27F;color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.68 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--green-2)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:860px;margin-inline:auto;padding-inline:clamp(16px,5vw,28px)}
+
+header.top{background:var(--navy-3);padding:16px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1100px}
+header.top img{height:30px;width:auto;display:block}
+header.top nav{display:flex;gap:20px;align-items:center}
+header.top nav a{color:#C9D6E6;font:600 14px var(--body);text-decoration:none}
+header.top nav a.cta{background:var(--green);color:#04160f;padding:9px 16px;border-radius:9px}
+@media (max-width:560px){header.top nav a:not(.cta){display:none}}
+
+.crumbs{font-size:13.5px;color:var(--muted);margin:28px 0 0}
+.crumbs a{color:var(--muted)}
+main{padding-block:clamp(20px,4vw,40px) clamp(48px,7vw,88px)}
+.eyebrow{font:700 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--green-2);margin:26px 0 14px}
+h1{font:800 clamp(32px,5.2vw,50px)/1.08 var(--display);color:var(--heading);letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance}
+.lede{font-size:clamp(17px,2vw,19.5px);color:var(--muted);margin:0 0 28px;max-width:44em}
+h2{font:700 clamp(22px,3vw,30px)/1.2 var(--display);color:var(--heading);letter-spacing:-.02em;margin:52px 0 14px;text-wrap:balance}
+h3{font:700 18px/1.3 var(--display);color:var(--heading);margin:0 0 6px}
+p{margin:0 0 14px}
+ul{margin:0 0 14px;padding-left:22px}li{margin:0 0 8px}
+.btn{display:inline-flex;align-items:center;gap:.45em;min-height:48px;padding:0 22px;border-radius:10px;font:700 15px var(--body);text-decoration:none;border:1px solid transparent}
+.btn.green{background:linear-gradient(135deg,var(--green),var(--green-2));color:#04160f}
+.btn.ghost{background:var(--surface);color:var(--heading);border-color:var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:18px 0 0}
+.steps>div{border-top:3px solid var(--green);padding-top:14px}
+.steps .n{font:600 12px var(--mono);color:var(--green-2);letter-spacing:.08em;display:block;margin-bottom:6px}
+.steps p{color:var(--muted);font-size:15.5px;margin:0}
+@media (max-width:720px){.steps{grid-template-columns:1fr}}
+
+table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 13px var(--body);color:var(--heading);text-transform:uppercase;letter-spacing:.06em;background:var(--soft)}
+
+.faq details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 10px;background:var(--surface)}
+.faq summary{cursor:pointer;font:700 16.5px/1.4 var(--display);color:var(--heading)}
+.faq details p{margin:10px 0 0;color:var(--ink)}
+
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0 0}
+.related a{display:block;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;background:var(--soft)}
+.related a b{display:block;font:700 16px/1.3 var(--display);color:var(--heading);margin-bottom:4px}
+.related a span{color:var(--muted);font-size:14.5px}
+
+.cta-box{margin:56px 0 0;background:var(--navy-3);color:#DCE6F2;border-radius:16px;padding:clamp(24px,4vw,36px)}
+.cta-box h2{color:#fff;margin:0 0 10px}
+.cta-box p{color:#B9C8DA}
+.note{font-size:13.5px;color:var(--muted);margin-top:26px}
+
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1100px}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+
+/* Flow diagram: system of record -> Orcserve -> ArcGIS Field Maps, and back */
+.flow{margin:34px 0 8px;padding:clamp(14px,3vw,26px);background:var(--soft);border:1px solid var(--line);border-radius:18px}
+.flow svg{width:100%;height:auto;display:block}
+.flow figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;text-align:center}
+.fl-box{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.fl-cap{font:600 10.5px var(--mono);letter-spacing:.12em;fill:var(--green-2)}
+.fl-big{font:700 21px var(--display);fill:var(--heading)}
+.fl-rows rect{fill:var(--line)}
+.fl-rows rect.hl{fill:var(--green);opacity:.55}
+.fl-orc{fill:#0B2F5C}
+.fl-orc-t{font:800 20px var(--display);fill:#fff}
+.fl-orc-s{font:600 11px var(--mono);fill:#9FC0FF}
+.fl-phone{fill:#13263B}
+.fl-screen{fill:#EAF4EE}
+.fl-grid{stroke:#BFE3CC;stroke-width:1.2}
+.fl-road{stroke:#fff;stroke-width:5;stroke-linecap:round}
+.fl-pin{fill:#16A34A}.fl-pin.b{fill:#1F6FEB}.fl-pin.a{fill:#F5A01A}
+.fl-line{fill:none;stroke-width:3;stroke-linecap:round}
+.fl-line.g{stroke:var(--green-2)}.fl-line.b{stroke:#1F6FEB}
+.fl-line.dash{stroke-dasharray:3 8}
+.fl-arrow-g{fill:var(--green-2)}.fl-arrow-b{fill:#1F6FEB}
+.fl-lbl{font:600 10.5px var(--mono);letter-spacing:.06em;fill:var(--muted)}
+@media (prefers-color-scheme:dark){.fl-orc{fill:#0C2B4E;stroke:#2A5584;stroke-width:1.5}.fl-line.b{stroke:#4C8DFF}.fl-arrow-b{fill:#4C8DFF}}
+@media (prefers-reduced-motion:no-preference){
+  .fl-line.flowing{stroke-dasharray:10 7;animation:fl-move 1.4s linear infinite}
+  @keyframes fl-move{to{stroke-dashoffset:-17}}
+}
+@media (max-width:600px){.flow{overflow-x:auto;padding:12px}.flow svg{min-width:540px}.flow figcaption{text-align:left}}

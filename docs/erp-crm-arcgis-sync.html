@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERP &amp; CRM to ArcGIS Sync: Two-Way Integration | Orcserve</title>
+<meta name="description" content="Connect your ERP, CRM or work-management system to ArcGIS feature layers and Field Maps with a two-way sync configured by field mapping, not custom code. Customer-hosted.">
+<link rel="canonical" href="https://orcserve.com/erp-crm-arcgis-sync.html">
+<link rel="icon" type="image/png" sizes="32x32" href="orcserve-favicon-32.png?v=2">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ERP &amp; CRM to ArcGIS Sync: Two-Way Integration | Orcserve">
+<meta property="og:description" content="Your ERP or CRM stays the system of record. ArcGIS gets a live map of the work. Field updates flow back. Configured, not custom-coded.">
+<meta property="og:url" content="https://orcserve.com/erp-crm-arcgis-sync.html">
+<meta property="og:image" content="https://orcserve.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap">
+<link rel="stylesheet" href="page.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"Orcserve","item":"https://orcserve.com/"},
+ {"@type":"ListItem","position":2,"name":"ERP and CRM to ArcGIS sync","item":"https://orcserve.com/erp-crm-arcgis-sync.html"}]},
+{"@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"What does a system need for Orcserve to connect to it?","acceptedAnswer":{"@type":"Answer","text":"A REST API that returns records as JSON, and an account Orcserve can use with access to only the records and fields you approve. To send field updates back, the API also needs a way to update a record."}},
+ {"@type":"Question","name":"Is this a custom integration project?","acceptedAnswer":{"@type":"Answer","text":"No. Orcserve's sync engine is the same for every system. Connecting a new REST system is configuration: which endpoint lists records, which field is the ID, which fields hold the location and status, and how status names map. A dedicated connector is added only when an API needs more than that."}},
+ {"@type":"Question","name":"Does the map become a second system of record?","acceptedAnswer":{"@type":"Answer","text":"No. The ERP or CRM stays authoritative. ArcGIS holds a live working copy for the field, and only the fields you configure are written back."}},
+ {"@type":"Question","name":"What database does Orcserve use for its own sync state?","acceptedAnswer":{"@type":"Answer","text":"Microsoft SQL Server, or SQLite for small and pilot deployments. It stores sync state, the audit trail and any items held for review, inside your environment."}}]}
+]}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="index.html" aria-label="Orcserve home"><img src="orcserve-logo-dark-tight.png?v=2" alt="Orcserve"></a>
+    <nav><a href="index.html#how">How it works</a><a href="index.html#integrations">Integrations</a><a class="cta" href="index.html#contact">Request a demo</a></nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Orcserve</a> / Integrations / ERP &amp; CRM to ArcGIS</p>
+    <div class="eyebrow">ERP · CRM · work management &harr; ArcGIS</div>
+    <h1>ERP and CRM to ArcGIS sync</h1>
+    <p class="lede">Your ERP, CRM or work-management platform runs the business. ArcGIS runs the field. Orcserve keeps them in sync: records with a location and a status become live ArcGIS features, and what crews do in Field Maps goes back to the system of record.</p>
+    <div class="actions">
+      <a class="btn green" href="index.html#contact">Request a demo →</a>
+      <a class="btn ghost" href="index.html#tech">Technology</a>
+    </div>
+
+    <figure class="flow">
+      <svg viewBox="0 0 760 262" role="img" aria-label="An ERP or CRM with a REST API connects through Orcserve, configured by field mapping, to ArcGIS feature layers and Field Maps; field updates flow back.">
+        <defs>
+          <marker id="ah-g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fl-arrow-g" d="M0 0L10 5L0 10z"/></marker>
+          <marker id="ah-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fl-arrow-b" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <!-- system of record -->
+        <rect class="fl-box" x="8" y="56" width="198" height="150" rx="14"/>
+        <text class="fl-cap" x="28" y="86">ERP · CRM · REST API</text>
+        <text class="fl-big" x="28" y="120">Your system</text>
+        <g class="fl-rows"><rect class="hl" x="28" y="138" width="158" height="11" rx="3"/><rect x="28" y="157" width="120" height="11" rx="3"/><rect x="28" y="176" width="140" height="11" rx="3"/></g>
+        <!-- Orcserve -->
+        <rect class="fl-orc" x="296" y="76" width="168" height="110" rx="18"/>
+        <g fill="none" stroke-width="3.4"><circle cx="322" cy="114" r="9" stroke="#4C8DFF"/><circle cx="334" cy="114" r="9" stroke="#C9D6E6"/><circle cx="328" cy="125" r="9" stroke="#34D27F"/></g>
+        <text class="fl-orc-t" x="350" y="124">Orcserve</text>
+        <text class="fl-orc-s" x="380" y="162" text-anchor="middle">sync · geocode · audit</text>
+        <!-- Field Maps phone -->
+        <rect class="fl-phone" x="586" y="14" width="128" height="214" rx="20"/>
+        <rect class="fl-screen" x="596" y="34" width="108" height="176" rx="7"/>
+        <g class="fl-grid"><line x1="596" y1="80" x2="704" y2="80"/><line x1="596" y1="140" x2="704" y2="140"/><line x1="632" y1="34" x2="632" y2="210"/><line x1="672" y1="34" x2="672" y2="210"/></g>
+        <path class="fl-road" d="M596 176 C630 160 650 120 704 108"/>
+        <g class="fl-pin" transform="translate(624,104)"><path d="M0 0C-4 -7 -8 -10 -8 -16A8 8 0 1 1 8 -16C8 -10 4 -7 0 0Z"/><circle cx="0" cy="-16" r="3" fill="#EAF4EE"/></g>
+        <g class="fl-pin b" transform="translate(684,70)"><path d="M0 0C-4 -7 -8 -10 -8 -16A8 8 0 1 1 8 -16C8 -10 4 -7 0 0Z"/><circle cx="0" cy="-16" r="3" fill="#EAF4EE"/></g>
+        <g class="fl-pin a" transform="translate(664,182)"><path d="M0 0C-4 -7 -8 -10 -8 -16A8 8 0 1 1 8 -16C8 -10 4 -7 0 0Z"/><circle cx="0" cy="-16" r="3" fill="#EAF4EE"/></g>
+        <text class="fl-cap" x="650" y="252" text-anchor="middle">ARCGIS FIELD MAPS</text>
+        <!-- outbound: source -> Orcserve -> map -->
+        <path class="fl-line g flowing" d="M212 104 H288" marker-end="url(#ah-g)"/>
+        <path class="fl-line g flowing" d="M470 104 H578" marker-end="url(#ah-g)"/>
+        <text class="fl-lbl" x="251" y="92" text-anchor="middle">CONNECT</text>
+        <text class="fl-lbl" x="526" y="92" text-anchor="middle">PUBLISH</text>
+        <!-- return: map -> Orcserve -> source -->
+        <path class="fl-line b flowing" d="M578 158 H474" marker-end="url(#ah-b)"/>
+        <path class="fl-line b flowing" d="M292 158 H216" marker-end="url(#ah-b)"/>
+        <text class="fl-lbl" x="526" y="180" text-anchor="middle">FIELD UPDATES</text>
+        <text class="fl-lbl" x="251" y="180" text-anchor="middle">WRITE BACK</text>
+      </svg>
+      <figcaption>One sync engine, configured per system: records out to ArcGIS, field updates back to the system of record.</figcaption>
+    </figure>
+
+    <h2>Configured by field mapping, not custom code</h2>
+    <p>Most ERP-to-GIS integrations are one-off projects: a script written for one system, one layer and one developer, which breaks when either side changes. Orcserve separates the parts that are always the same (incremental sync, retries, loop prevention, audit, photos, geocoding) from the part that differs: how your system names things. That part is a configuration, so connecting a REST system means describing it, not building it.</p>
+
+    <h2>What you configure</h2>
+    <table>
+      <thead><tr><th>Setting</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Where records come from</td><td><code>GET /api/workorders?updated_since=…</code></td></tr>
+        <tr><td>The record's ID and type</td><td><code>id</code>, <code>category</code></td></tr>
+        <tr><td>Location</td><td><code>lat</code> / <code>lon</code>, or an address to geocode</td></tr>
+        <tr><td>Status, and how it maps</td><td><code>OPEN → open</code>, <code>DONE → closed</code></td></tr>
+        <tr><td>Fields shown in Field Maps</td><td>priority, description, assigned crew, due date</td></tr>
+        <tr><td>What goes back</td><td>status, notes, completion photos</td></tr>
+      </tbody>
+    </table>
+
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><span class="n">01 / CONNECT</span><h3>Read changed records</h3><p>Orcserve reads new and changed records from your system's REST API, scoped to the records and fields you approve.</p></div>
+      <div><span class="n">02 / PUBLISH</span><h3>Live ArcGIS features</h3><p>Records become features for Field Maps, Dashboards, Experience Builder, Survey123 and analysis.</p></div>
+      <div><span class="n">03 / SYNCHRONIZE</span><h3>Write back</h3><p>Validated field updates go back to the ERP or CRM, which stays the single source of truth.</p></div>
+    </div>
+
+    <h2>Security and hosting</h2>
+    <ul>
+      <li><strong>Runs in your environment:</strong> on-premises, or in your own Azure or AWS tenant.</li>
+      <li><strong>Least privilege:</strong> separate credentials for each system, limited to the records and fields you approve, kept in environment settings rather than files.</li>
+      <li><strong>Accountable:</strong> every create, update and write-back is audited; failures are held with their error, never dropped.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What does a system need for Orcserve to connect to it?</summary><p>A REST API that returns records as JSON, and an account Orcserve can use with access to only the records and fields you approve. To send field updates back, the API also needs a way to update a record.</p></details>
+      <details><summary>Is this a custom integration project?</summary><p>No. Orcserve's sync engine is the same for every system. Connecting a new REST system is configuration: which endpoint lists records, which field is the ID, which fields hold the location and status, and how status names map. A dedicated connector is added only when an API needs more than that.</p></details>
+      <details><summary>Does the map become a second system of record?</summary><p>No. The ERP or CRM stays authoritative. ArcGIS holds a live working copy for the field, and only the fields you configure are written back.</p></details>
+      <details><summary>What database does Orcserve use for its own sync state?</summary><p>Microsoft SQL Server, or SQLite for small and pilot deployments. It stores sync state, the audit trail and any items held for review, inside your environment.</p></details>
+    </div>
+
+    <h2>Related integrations</h2>
+    <div class="related">
+      <a href="311-arcgis-field-maps-integration.html"><b>311 to ArcGIS Field Maps</b><span>Resident requests to crews and back.</span></a>
+      <a href="open311-arcgis-integration.html"><b>Open311 to ArcGIS</b><span>GeoReport v2 requests on a live feature layer.</span></a>
+      <a href="work-order-asset-management-field-maps.html"><b>Work orders &amp; assets</b><span>Maintenance work orders to Field Maps and back.</span></a>
+    </div>
+
+    <div class="cta-box">
+      <h2>Connect your system of record to the field.</h2>
+      <p>Tell us which ERP, CRM or work-management system you run. We'll look at its API and show you what the sync would look like.</p>
+      <a class="btn green" href="index.html#contact">Request a demo →</a>
+    </div>
+    <p class="note">ArcGIS, ArcGIS Field Maps and Esri are trademarks of Esri. Orcserve is an independent product. Product names are used only to describe compatibility.</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Orcserve · an Amrot product · McLean, Virginia</span>
+    <nav><a href="index.html">Home</a><a href="311-arcgis-field-maps-integration.html">311 to Field Maps</a><a href="open311-arcgis-integration.html">Open311 to ArcGIS</a><a href="work-order-asset-management-field-maps.html">Work orders &amp; assets</a><a href="erp-crm-arcgis-sync.html">ERP &amp; CRM</a><a href="privacy.html">Privacy</a></nav>
+  </div>
+</footer>
+</body>
+</html>

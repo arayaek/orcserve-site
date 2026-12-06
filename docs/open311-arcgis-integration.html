@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open311 GeoReport v2 to ArcGIS Integration | Orcserve</title>
+<meta name="description" content="Put Open311 GeoReport v2 service requests on an ArcGIS feature layer for Field Maps, Dashboards and analysis, kept current automatically. Built on public standards.">
+<link rel="canonical" href="https://orcserve.com/open311-arcgis-integration.html">
+<link rel="icon" type="image/png" sizes="32x32" href="orcserve-favicon-32.png?v=2">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Open311 GeoReport v2 to ArcGIS Integration | Orcserve">
+<meta property="og:description" content="Open311 service requests on a live ArcGIS feature layer for Field Maps and Dashboards, kept current automatically.">
+<meta property="og:url" content="https://orcserve.com/open311-arcgis-integration.html">
+<meta property="og:image" content="https://orcserve.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap">
+<link rel="stylesheet" href="page.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"Orcserve","item":"https://orcserve.com/"},
+ {"@type":"ListItem","position":2,"name":"Open311 to ArcGIS integration","item":"https://orcserve.com/open311-arcgis-integration.html"}]},
+{"@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"What is Open311 GeoReport v2?","acceptedAnswer":{"@type":"Answer","text":"Open311 GeoReport v2 is a public, open standard API for civic issue tracking. It defines how applications list service types, submit service requests and read their status and location, so the same tools can work with many cities' 311 systems."}},
+ {"@type":"Question","name":"Can Orcserve write field updates back through Open311?","acceptedAnswer":{"@type":"Answer","text":"GeoReport v2 is mainly a reporting and read standard; it does not define a standard way to update a request's status. Orcserve reads through Open311 and, where your 311 vendor offers a write or update API, uses it to send status, notes and photos back. We confirm what your system supports during the workflow assessment."}},
+ {"@type":"Question","name":"Do we need an API key?","acceptedAnswer":{"@type":"Answer","text":"Many Open311 endpoints issue an API key to each application. Orcserve stores keys and credentials in the environment it runs in, never in the configuration file, and only reads the service types you approve."}},
+ {"@type":"Question","name":"Which ArcGIS apps can use the layer?","acceptedAnswer":{"@type":"Answer","text":"Any app that reads a feature layer: ArcGIS Field Maps for crews, ArcGIS Dashboards and Experience Builder for supervisors and the public, and ArcGIS Pro for analysis."}}]}
+]}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="index.html" aria-label="Orcserve home"><img src="orcserve-logo-dark-tight.png?v=2" alt="Orcserve"></a>
+    <nav><a href="index.html#how">How it works</a><a href="index.html#integrations">Integrations</a><a class="cta" href="index.html#contact">Request a demo</a></nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Orcserve</a> / Integrations / Open311 to ArcGIS</p>
+    <div class="eyebrow">Open311 GeoReport v2 &harr; ArcGIS</div>
+    <h1>Open311 to ArcGIS integration</h1>
+    <p class="lede">If your 311 system publishes the Open311 GeoReport v2 API, Orcserve can put its service requests on an ArcGIS feature layer, ready for Field Maps, Dashboards and analysis, and keep that layer current as requests are opened, updated and closed.</p>
+    <div class="actions">
+      <a class="btn green" href="index.html#contact">Request a demo →</a>
+      <a class="btn ghost" href="311-arcgis-field-maps-integration.html">311 to Field Maps overview</a>
+    </div>
+
+    <figure class="flow">
+      <svg viewBox="0 0 760 262" role="img" aria-label="An Open311 GeoReport v2 endpoint feeds service requests through Orcserve to an ArcGIS feature layer used in Field Maps; field updates return where the 311 system offers an update API.">
+        <defs>
+          <marker id="ah-g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fl-arrow-g" d="M0 0L10 5L0 10z"/></marker>
+          <marker id="ah-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fl-arrow-b" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <!-- system of record -->
+        <rect class="fl-box" x="8" y="56" width="198" height="150" rx="14"/>
+        <text class="fl-cap" x="28" y="86">OPEN311 API</text>
+        <text class="fl-big" x="28" y="120">GeoReport v2</text>
+        <g class="fl-rows"><rect class="hl" x="28" y="138" width="158" height="11" rx="3"/><rect x="28" y="157" width="120" height="11" rx="3"/><rect x="28" y="176" width="140" height="11" rx="3"/></g>
+        <!-- Orcserve -->
+        <rect class="fl-orc" x="296" y="76" width="168" height="110" rx="18"/>
+        <g fill="none" stroke-width="3.4"><circle cx="322" cy="114" r="9" stroke="#4C8DFF"/><circle cx="334" cy="114" r="9" stroke="#C9D6E6"/><circle cx="328" cy="125" r="9" stroke="#34D27F"/></g>
+        <text class="fl-orc-t" x="350" y="124">Orcserve</text>
+        <text class="fl-orc-s" x="380" y="162" text-anchor="middle">sync · geocode · audit</text>
+        <!-- Field Maps phone -->
+        <rect class="fl-phone" x="586" y="14" width="128" height="214" rx="20"/>
+        <rect class="fl-screen" x="596" y="34" width="108" height="176" rx="7"/>
+        <g class="fl-grid"><line x1="596" y1="80" x2="704" y2="80"/><line x1="596" y1="140" x2="704" y2="140"/><line x1="632" y1="34" x2="632" y2="210"/><line x1="672" y1="34" x2="672" y2="210"/></g>
+        <path class="fl-road" d="M596 176 C630 160 650 120 704 108"/>
+        <g class="fl-pin" transform="translate(624,104)"><path d="M0 0C-4 -7 -8 -10 -8 -16A8 8 0 1 1 8 -16C8 -10 4 -7 0 0Z"/><circle cx="0" cy="-16" r="3" fill="#EAF4EE"/></g>
+        <g class="fl-pin b" transform="translate(684,70)"><path d="M0 0C-4 -7 -8 -10 -8 -16A8 8 0 1 1 8 -16C8 -10 4 -7 0 0Z"/><circle cx="0" cy="-16" r="3" fill="#EAF4EE"/></g>
+        <g class="fl-pin a" transform="translate(664,182)"><path d="M0 0C-4 -7 -8 -10 -8 -16A8 8 0 1 1 8 -16C8 -10 4 -7 0 0Z"/><circle cx="0" cy="-16" r="3" fill="#EAF4EE"/></g>
+        <text class="fl-cap" x="650" y="252" text-anchor="middle">ARCGIS FIELD MAPS</text>
+        <!-- outbound: source -> Orcserve -> map -->
+        <path class="fl-line g flowing" d="M212 104 H288" marker-end="url(#ah-g)"/>
+        <path class="fl-line g flowing" d="M470 104 H578" marker-end="url(#ah-g)"/>
+        <text class="fl-lbl" x="251" y="92" text-anchor="middle">READ</text>
+        <text class="fl-lbl" x="526" y="92" text-anchor="middle">PUBLISH</text>
+        <!-- return: map -> Orcserve -> source -->
+        <path class="fl-line b dash" d="M578 158 H474" marker-end="url(#ah-b)"/>
+        <path class="fl-line b dash" d="M292 158 H216" marker-end="url(#ah-b)"/>
+        <text class="fl-lbl" x="526" y="180" text-anchor="middle">FIELD UPDATES</text>
+        <text class="fl-lbl" x="251" y="180" text-anchor="middle">OPTIONAL</text>
+      </svg>
+      <figcaption>Requests are read through Open311. The return path (dashed) uses your vendor's update API where one exists.</figcaption>
+    </figure>
+
+    <h2>Why Open311 and ArcGIS belong together</h2>
+    <p>Open311 gives every service request a standard shape: a service code, a status, a description, a requested date, and a location as latitude and longitude or an address. ArcGIS is where that location becomes useful: crews navigate to it in Field Maps, supervisors watch backlog by area in Dashboards, and analysts look for patterns.</p>
+    <p>Exporting a CSV every morning gets requests onto a map, but the map is stale by lunch and nothing flows back. Orcserve keeps the two connected continuously.</p>
+
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><span class="n">01 / READ</span><h3>GeoReport v2 requests</h3><p>Orcserve reads service requests from your Open311 endpoint, filtered to the service types and statuses you choose.</p></div>
+      <div><span class="n">02 / PUBLISH</span><h3>A live feature layer</h3><p>Each request becomes a point feature with its service type, status, description and dates. Address-only requests are geocoded.</p></div>
+      <div><span class="n">03 / KEEP CURRENT</span><h3>Incremental updates</h3><p>Later runs move only what changed, so status changes in 311 show up on the map without rebuilding the layer.</p></div>
+    </div>
+
+    <h2>Open311 fields on the ArcGIS layer</h2>
+    <table>
+      <thead><tr><th>Open311 GeoReport v2</th><th>ArcGIS feature</th></tr></thead>
+      <tbody>
+        <tr><td><code>service_request_id</code></td><td>Request ID, the key that links the feature to 311</td></tr>
+        <tr><td><code>service_code</code> / <code>service_name</code></td><td>Request type, for symbols, filters and Field Maps forms</td></tr>
+        <tr><td><code>status</code></td><td>Status, mapped to your own status values</td></tr>
+        <tr><td><code>lat</code> / <code>long</code> or <code>address</code></td><td>Point geometry (geocoded from the address when needed)</td></tr>
+        <tr><td><code>description</code>, <code>requested_datetime</code>, <code>media_url</code></td><td>Description, dates and the resident's photo link</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Two-way, where your 311 allows it</h2>
+    <p>Reading through Open311 is standard. Writing back is not: GeoReport v2 doesn't define how to update a request's status. When your 311 vendor offers an update API, Orcserve uses it to send field status, notes and completion photos back to the request. When it doesn't, Orcserve still keeps the map current one way, and we'll say so plainly during the assessment.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What is Open311 GeoReport v2?</summary><p>Open311 GeoReport v2 is a public, open standard API for civic issue tracking. It defines how applications list service types, submit service requests and read their status and location, so the same tools can work with many cities' 311 systems.</p></details>
+      <details><summary>Can Orcserve write field updates back through Open311?</summary><p>GeoReport v2 is mainly a reporting and read standard; it does not define a standard way to update a request's status. Orcserve reads through Open311 and, where your 311 vendor offers a write or update API, uses it to send status, notes and photos back. We confirm what your system supports during the workflow assessment.</p></details>
+      <details><summary>Do we need an API key?</summary><p>Many Open311 endpoints issue an API key to each application. Orcserve stores keys and credentials in the environment it runs in, never in the configuration file, and only reads the service types you approve.</p></details>
+      <details><summary>Which ArcGIS apps can use the layer?</summary><p>Any app that reads a feature layer: ArcGIS Field Maps for crews, ArcGIS Dashboards and Experience Builder for supervisors and the public, and ArcGIS Pro for analysis.</p></details>
+    </div>
+
+    <h2>Related integrations</h2>
+    <div class="related">
+      <a href="311-arcgis-field-maps-integration.html"><b>311 to ArcGIS Field Maps</b><span>The full two-way loop with crews in the field.</span></a>
+      <a href="work-order-asset-management-field-maps.html"><b>Work orders &amp; assets</b><span>Maintenance work orders to Field Maps and back.</span></a>
+      <a href="erp-crm-arcgis-sync.html"><b>ERP &amp; CRM to ArcGIS</b><span>Any REST system of record, connected by configuration.</span></a>
+    </div>
+
+    <div class="cta-box">
+      <h2>Have an Open311 endpoint? See it on a map.</h2>
+      <p>Send us your endpoint and the service types you care about, and we'll show them on a live ArcGIS layer in a demo.</p>
+      <a class="btn green" href="index.html#contact">Request a demo →</a>
+    </div>
+    <p class="note">Open311 is an open standard. ArcGIS, ArcGIS Field Maps and Esri are trademarks of Esri. Orcserve is an independent product.</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Orcserve · an Amrot product · McLean, Virginia</span>
+    <nav><a href="index.html">Home</a><a href="311-arcgis-field-maps-integration.html">311 to Field Maps</a><a href="open311-arcgis-integration.html">Open311 to ArcGIS</a><a href="work-order-asset-management-field-maps.html">Work orders &amp; assets</a><a href="erp-crm-arcgis-sync.html">ERP &amp; CRM</a><a href="privacy.html">Privacy</a></nav>
+  </div>
+</footer>
+</body>
+</html>

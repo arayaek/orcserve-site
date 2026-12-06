@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Order &amp; Asset Management to ArcGIS Field Maps | Orcserve</title>
+<meta name="description" content="Sync maintenance work orders from your asset management, CMMS or EAM system to ArcGIS Field Maps, and send completion status back automatically. Configured, not custom-coded.">
+<link rel="canonical" href="https://orcserve.com/work-order-asset-management-field-maps.html">
+<link rel="icon" type="image/png" sizes="32x32" href="orcserve-favicon-32.png?v=2">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Work Order &amp; Asset Management to ArcGIS Field Maps | Orcserve">
+<meta property="og:description" content="Maintenance work orders on the crew's map at the asset's location, and completion back in your asset system.">
+<meta property="og:url" content="https://orcserve.com/work-order-asset-management-field-maps.html">
+<meta property="og:image" content="https://orcserve.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap">
+<link rel="stylesheet" href="page.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"Orcserve","item":"https://orcserve.com/"},
+ {"@type":"ListItem","position":2,"name":"Work order and asset management to ArcGIS Field Maps","item":"https://orcserve.com/work-order-asset-management-field-maps.html"}]},
+{"@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"Where does the work order's location come from?","acceptedAnswer":{"@type":"Answer","text":"From the asset it belongs to. Orcserve places each work order at its asset's coordinates; if the asset has only an address, it is geocoded. A work order whose asset has no usable location still syncs and is flagged for follow-up."}},
+ {"@type":"Question","name":"Our asset system uses its own status names. Is that a problem?","acceptedAnswer":{"@type":"Answer","text":"No. Status names are mapped per deployment. For example, completed in the asset system can show as closed on the map, and a crew closing the job in Field Maps writes completed back."}},
+ {"@type":"Question","name":"Which asset or work-order systems are supported?","acceptedAnswer":{"@type":"Answer","text":"Systems with a REST API. Orcserve connects them through configuration: you map the system's work-order fields to the layer's fields. Where a system needs more than mapping, a dedicated connector is added without changing the sync engine."}},
+ {"@type":"Question","name":"Can crews see the asset details in Field Maps?","acceptedAnswer":{"@type":"Answer","text":"Yes. Asset attributes you choose, such as asset ID, type, condition or install date, travel with the work order onto the feature and can be shown in the Field Maps pop-up and form."}}]}
+]}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="index.html" aria-label="Orcserve home"><img src="orcserve-logo-dark-tight.png?v=2" alt="Orcserve"></a>
+    <nav><a href="index.html#how">How it works</a><a href="index.html#integrations">Integrations</a><a class="cta" href="index.html#contact">Request a demo</a></nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Orcserve</a> / Integrations / Work orders &amp; asset management</p>
+    <div class="eyebrow">Asset management &amp; CMMS &harr; ArcGIS Field Maps</div>
+    <h1>Work order and asset management to ArcGIS Field Maps</h1>
+    <p class="lede">Your asset management or CMMS system knows every sign, signal, hydrant and catch basin, and every maintenance work order against them. Orcserve puts those work orders on the crew's map in ArcGIS Field Maps at the asset's location, and sends completion back to the asset system when the job is done.</p>
+    <div class="actions">
+      <a class="btn green" href="index.html#contact">Request a demo →</a>
+      <a class="btn ghost" href="311-arcgis-field-maps-integration.html">311 to Field Maps</a>
+    </div>
+
+    <figure class="flow">
+      <svg viewBox="0 0 760 262" role="img" aria-label="An asset management or CMMS system sends work orders through Orcserve to ArcGIS Field Maps at each asset's location; completion flows back.">
+        <defs>
+          <marker id="ah-g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fl-arrow-g" d="M0 0L10 5L0 10z"/></marker>
+          <marker id="ah-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fl-arrow-b" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <!-- system of record -->
+        <rect class="fl-box" x="8" y="56" width="198" height="150" rx="14"/>
+        <text class="fl-cap" x="28" y="86">ASSET SYSTEM / CMMS</text>
+        <text class="fl-big" x="28" y="120">Work orders</text>
+        <g class="fl-rows"><rect class="hl" x="28" y="138" width="158" height="11" rx="3"/><rect x="28" y="157" width="120" height="11" rx="3"/><rect x="28" y="176" width="140" height="11" rx="3"/></g>
+        <!-- Orcserve -->
+        <rect class="fl-orc" x="296" y="76" width="168" height="110" rx="18"/>
+        <g fill="none" stroke-width="3.4"><circle cx="322" cy="114" r="9" stroke="#4C8DFF"/><circle cx="334" cy="114" r="9" stroke="#C9D6E6"/><circle cx="328" cy="125" r="9" stroke="#34D27F"/></g>
+        <text class="fl-orc-t" x="350" y="124">Orcserve</text>
+        <text class="fl-orc-s" x="380" y="162" text-anchor="middle">sync · geocode · audit</text>
+        <!-- Field Maps phone -->
+        <rect class="fl-phone" x="586" y="14" width="128" height="214" rx="20"/>
+        <rect class="fl-screen" x="596" y="34" width="108" height="176" rx="7"/>
+        <g class="fl-grid"><line x1="596" y1="80" x2="704" y2="80"/><line x1="596" y1="140" x2="704" y2="140"/><line x1="632" y1="34" x2="632" y2="210"/><line x1="672" y1="34" x2="672" y2="210"/></g>
+        <path class="fl-road" d="M596 176 C630 160 650 120 704 108"/>
+        <g class="fl-pin" transform="translate(624,104)"><path d="M0 0C-4 -7 -8 -10 -8 -16A8 8 0 1 1 8 -16C8 -10 4 -7 0 0Z"/><circle cx="0" cy="-16" r="3" fill="#EAF4EE"/></g>
+        <g class="fl-pin b" transform="translate(684,70)"><path d="M0 0C-4 -7 -8 -10 -8 -16A8 8 0 1 1 8 -16C8 -10 4 -7 0 0Z"/><circle cx="0" cy="-16" r="3" fill="#EAF4EE"/></g>
+        <g class="fl-pin a" transform="translate(664,182)"><path d="M0 0C-4 -7 -8 -10 -8 -16A8 8 0 1 1 8 -16C8 -10 4 -7 0 0Z"/><circle cx="0" cy="-16" r="3" fill="#EAF4EE"/></g>
+        <text class="fl-cap" x="650" y="252" text-anchor="middle">ARCGIS FIELD MAPS</text>
+        <!-- outbound: source -> Orcserve -> map -->
+        <path class="fl-line g flowing" d="M212 104 H288" marker-end="url(#ah-g)"/>
+        <path class="fl-line g flowing" d="M470 104 H578" marker-end="url(#ah-g)"/>
+        <text class="fl-lbl" x="251" y="92" text-anchor="middle">READ</text>
+        <text class="fl-lbl" x="526" y="92" text-anchor="middle">AT THE ASSET</text>
+        <!-- return: map -> Orcserve -> source -->
+        <path class="fl-line b flowing" d="M578 158 H474" marker-end="url(#ah-b)"/>
+        <path class="fl-line b flowing" d="M292 158 H216" marker-end="url(#ah-b)"/>
+        <text class="fl-lbl" x="526" y="180" text-anchor="middle">COMPLETED</text>
+        <text class="fl-lbl" x="251" y="180" text-anchor="middle">CLOSE BACK</text>
+      </svg>
+      <figcaption>Work orders land at their asset's location; completion goes back to the asset system.</figcaption>
+    </figure>
+
+    <h2>Work orders belong where the asset is</h2>
+    <p>A work order is only useful in the field if the crew can find the asset. In many agencies the asset system holds the record, the GIS holds the map, and a supervisor bridges the two with printed lists. Orcserve joins them: each open work order becomes a feature at its asset's location, with the details a crew needs to do the job.</p>
+
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><span class="n">01 / READ</span><h3>Open work orders</h3><p>Orcserve reads new and changed maintenance work orders, with the asset each one is for, from your system's API.</p></div>
+      <div><span class="n">02 / LOCATE</span><h3>At the asset</h3><p>Each work order lands on the map at its asset's coordinates, carrying asset attributes like ID, type and condition.</p></div>
+      <div><span class="n">03 / CLOSE BACK</span><h3>Completion to the asset system</h3><p>When the crew finishes the job in Field Maps, the status and notes go back to the work order, in your system's own terms.</p></div>
+    </div>
+
+    <h2>What syncs</h2>
+    <table>
+      <thead><tr><th>Asset / work-order system → ArcGIS</th><th>ArcGIS Field Maps → Asset system</th></tr></thead>
+      <tbody>
+        <tr><td>Work order ID, type, priority and description</td><td>Work order status (started, completed)</td></tr>
+        <tr><td>Asset ID, asset type and location</td><td>Crew notes and resolution</td></tr>
+        <tr><td>Asset attributes you choose (condition, install date, code)</td><td>Field photos</td></tr>
+        <tr><td>Due dates and assigned crew</td><td>Configured fields you choose to write back</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Typical assets and work</h2>
+    <ul>
+      <li><strong>Traffic signs and signals:</strong> replacements, knockdowns, retroreflectivity follow-ups.</li>
+      <li><strong>Streetlights:</strong> outages and pole repairs.</li>
+      <li><strong>Stormwater:</strong> catch basin and inlet cleaning, outfall inspections.</li>
+      <li><strong>Water and utilities:</strong> hydrant flushing, valve exercising, meter work.</li>
+      <li><strong>Parks and grounds:</strong> trees, benches, playground equipment.</li>
+      <li><strong>Facilities and fleet:</strong> anything with a place and a status.</li>
+    </ul>
+
+    <h2>Works alongside 311</h2>
+    <p>Many work orders start as resident requests. Orcserve can run a <a href="311-arcgis-field-maps-integration.html">311 to Field Maps</a> sync and an asset work-order sync side by side, each on its own layer, so crews see both kinds of work on one map.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Where does the work order's location come from?</summary><p>From the asset it belongs to. Orcserve places each work order at its asset's coordinates; if the asset has only an address, it is geocoded. A work order whose asset has no usable location still syncs and is flagged for follow-up.</p></details>
+      <details><summary>Our asset system uses its own status names. Is that a problem?</summary><p>No. Status names are mapped per deployment. For example, completed in the asset system can show as closed on the map, and a crew closing the job in Field Maps writes completed back.</p></details>
+      <details><summary>Which asset or work-order systems are supported?</summary><p>Systems with a REST API. Orcserve connects them through configuration: you map the system's work-order fields to the layer's fields. Where a system needs more than mapping, a dedicated connector is added without changing the sync engine.</p></details>
+      <details><summary>Can crews see the asset details in Field Maps?</summary><p>Yes. Asset attributes you choose, such as asset ID, type, condition or install date, travel with the work order onto the feature and can be shown in the Field Maps pop-up and form.</p></details>
+    </div>
+
+    <h2>Related integrations</h2>
+    <div class="related">
+      <a href="311-arcgis-field-maps-integration.html"><b>311 to ArcGIS Field Maps</b><span>Resident requests to crews and back.</span></a>
+      <a href="open311-arcgis-integration.html"><b>Open311 to ArcGIS</b><span>GeoReport v2 requests on a live feature layer.</span></a>
+      <a href="erp-crm-arcgis-sync.html"><b>ERP &amp; CRM to ArcGIS</b><span>Any REST system of record, connected by configuration.</span></a>
+    </div>
+
+    <div class="cta-box">
+      <h2>Put your work orders on the crew's map.</h2>
+      <p>Tell us which asset or work-order system you use and the asset types you maintain. We'll show the loop in a demo.</p>
+      <a class="btn green" href="index.html#contact">Request a demo →</a>
+    </div>
+    <p class="note">ArcGIS, ArcGIS Field Maps and Esri are trademarks of Esri. Orcserve is an independent product. Product names are used only to describe compatibility.</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Orcserve · an Amrot product · McLean, Virginia</span>
+    <nav><a href="index.html">Home</a><a href="311-arcgis-field-maps-integration.html">311 to Field Maps</a><a href="open311-arcgis-integration.html">Open311 to ArcGIS</a><a href="work-order-asset-management-field-maps.html">Work orders &amp; assets</a><a href="erp-crm-arcgis-sync.html">ERP &amp; CRM</a><a href="privacy.html">Privacy</a></nav>
+  </div>
+</footer>
+</body>
+</html>

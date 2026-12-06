@@ -3,10 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Orcserve: the two-way sync layer between your systems and ArcGIS</title>
+<title>311 &amp; Work Order Integration with ArcGIS Field Maps | Orcserve</title>
+<link rel="canonical" href="https://orcserve.com/">
 <link rel="icon" type="image/png" sizes="32x32" href="orcserve-favicon-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="orcserve-favicon-180.png?v=2">
-<meta name="description" content="Orcserve puts every work order on the ArcGIS map and syncs every field update back to your system of record. Configured, not custom-coded, on the Esri platform you already own.">
+<meta name="description" content="Orcserve is the two-way sync between your 311, CRM, ERP or asset system and ArcGIS Field Maps: every request and work order on the map, every field update back in your system. Configured, not custom-coded.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://orcserve.com/#org","name":"Orcserve","url":"https://orcserve.com/","logo":"https://orcserve.com/orcserve-logo.png","description":"Two-way sync between systems of record (311, CRM, ERP, asset and work-order systems) and Esri ArcGIS Field Maps.","parentOrganization":{"@type":"Organization","name":"Amrot, Inc."},"address":{"@type":"PostalAddress","addressLocality":"McLean","addressRegion":"VA","addressCountry":"US"},"areaServed":"US"},
+{"@type":"SoftwareApplication","name":"Orcserve","url":"https://orcserve.com/","applicationCategory":"BusinessApplication","applicationSubCategory":"GIS integration","operatingSystem":"Windows, Linux (customer-hosted)","description":"Orcserve syncs 311 service requests, work orders and other records from a system of record to ArcGIS feature layers for Field Maps, and writes status, notes and field photos back. Built on Open311 GeoReport v2 and the ArcGIS REST API.","publisher":{"@id":"https://orcserve.com/#org"}},
+{"@type":"WebSite","name":"Orcserve","url":"https://orcserve.com/","publisher":{"@id":"https://orcserve.com/#org"}}
+]}
+</script>
 <meta property="og:title" content="Orcserve: systems of record, meet the field">
 <meta property="og:description" content="The two-way sync layer between the enterprise systems you run and ArcGIS Field Maps. Configured, not custom-coded.">
 <meta property="og:type" content="website">
@@ -370,6 +378,17 @@ footer{background:var(--navy-3);color:#B9C8DA;padding-block:48px 28px;font-size:
 .foot .brand .mark{color:#fff}
 .fine{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font:12px/1.6 var(--body);color:#8196AF}
 @media (prefers-reduced-motion:reduce){.live i{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+
+/* integrations */
+.integ{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.integ a{display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:transform .15s,box-shadow .15s}
+.integ a:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.integ .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft)}
+.integ h3{font-size:1.12rem;line-height:1.25}
+.integ p{color:var(--muted);font-size:.95rem}
+.integ .go{margin-top:auto;font:700 14px var(--body);color:var(--green-2)}
+@media (max-width:980px){.integ{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.integ{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -406,7 +425,7 @@ footer{background:var(--navy-3);color:#B9C8DA;padding-block:48px 28px;font-size:
   <div class="wrap hero-in">
     <div class="hero-copy">
       <div class="eyebrow">Enterprise systems &harr; ArcGIS Field Maps</div>
-      <h1>Put every work order <em>on the map</em>, and every field update back in your system.</h1>
+      <h1>Put every 311 request and work order <em>on the map</em>, and every field update back in your system.</h1>
       <p class="lede">Orcserve is the two-way sync layer between the enterprise systems you already run (311, CRM, ERP, work-management) and ArcGIS Field Maps. Configured, not custom-coded.</p>
       <div class="actions">
         <a class="btn green" href="#contact">Request a demo →</a>
@@ -661,6 +680,22 @@ footer{background:var(--navy-3);color:#B9C8DA;padding-block:48px 28px;font-size:
   </div>
 </section>
 
+<!-- INTEGRATIONS -->
+<section class="sec" id="integrations" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Integrations</div><h2>Connect the system you run to ArcGIS Field Maps.</h2></div>
+      <p>One sync engine, configured per source system. Pick the one closest to yours to see what moves in each direction.</p>
+    </div>
+    <div class="integ">
+      <a href="311-arcgis-field-maps-integration.html"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4z" stroke="#16A34A" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg></span><h3>311 to ArcGIS Field Maps</h3><p>Service requests to crews in Field Maps; status, notes and photos back to 311.</p><span class="go">Learn more →</span></a>
+      <a href="open311-arcgis-integration.html"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 5l-3 14" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Open311 to ArcGIS</h3><p>GeoReport v2 requests on a live ArcGIS feature layer, kept current.</p><span class="go">Learn more →</span></a>
+      <a href="work-order-asset-management-field-maps.html"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" stroke="#F5A01A" stroke-width="2" stroke-linejoin="round"/></svg></span><h3>Work orders &amp; assets</h3><p>Maintenance work orders on the map at the asset; completion back to your CMMS.</p><span class="go">Learn more →</span></a>
+      <a href="erp-crm-arcgis-sync.html"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="7" ry="3" stroke="#6D5EFC" stroke-width="2"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" stroke="#6D5EFC" stroke-width="2"/></svg></span><h3>ERP &amp; CRM to ArcGIS</h3><p>Any REST system of record, connected by field mapping, not custom code.</p><span class="go">Learn more →</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- CASE STUDIES -->
 <section class="sec soft" id="cases">
   <div class="wrap">
@@ -818,6 +853,7 @@ footer{background:var(--navy-3);color:#B9C8DA;padding-block:48px 28px;font-size:
       </div>
       <div class="cols">
         <div><h4>Product</h4><a href="#how">How it works</a><a href="#work">See it work</a><a href="#tech">Technology</a><a href="#uses">Use cases</a><a href="#about">About</a></div>
+        <div><h4>Integrations</h4><a href="311-arcgis-field-maps-integration.html">311 to Field Maps</a><a href="open311-arcgis-integration.html">Open311 to ArcGIS</a><a href="work-order-asset-management-field-maps.html">Work orders &amp; assets</a><a href="erp-crm-arcgis-sync.html">ERP &amp; CRM to ArcGIS</a></div>
         <div><h4>Built on</h4><a href="#why">Open311</a><a href="#why">ArcGIS REST</a><a href="#why">Esri Field Maps</a></div>
         <div><h4>Contact</h4><a href="#contact">Request a demo</a><a href="privacy.html">Privacy</a></div>
       </div>
