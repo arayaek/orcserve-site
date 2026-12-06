@@ -78,7 +78,7 @@ footer a{color:var(--muted)}
 .fl-rows rect{fill:var(--line)}
 .fl-rows rect.hl{fill:var(--green);opacity:.55}
 .fl-orc{fill:#0B2F5C}
-.fl-orc-t{font:800 20px var(--display);fill:#fff}
+
 .fl-orc-s{font:600 11px var(--mono);fill:#9FC0FF}
 .fl-phone{fill:#13263B}
 .fl-screen{fill:#EAF4EE}
